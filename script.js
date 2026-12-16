@@ -1,38 +1,22 @@
-console.log("Dent's personal website loaded successfully!");
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#primary-nav");
 
+if (menuButton && navigation) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+    navigation.classList.toggle("is-open", !isOpen);
+  });
 
-const contactForm = document.getElementById("contactForm");
+  navigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation");
+    });
+  });
+}
 
-
-contactForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-
-    const name = document.getElementById("name").value;
-
-    const email = document.getElementById("email").value;
-
-    const subject = document.getElementById("subject").value;
-
-    const message = document.getElementById("message").value;
-
-
-    const emailAddress = "your@email.com";
-
-
-    const emailBody =
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\n\nMessage:\n" + message;
-
-
-    const mailtoLink =
-        "mailto:" + emailAddress +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(emailBody);
-
-
-    window.location.href = mailtoLink;
-
-});
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
