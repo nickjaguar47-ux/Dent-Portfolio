@@ -1,38 +1,31 @@
-console.log("Dent's personal website loaded successfully!");
+const navToggle = document.querySelector(".nav-toggle");
+const navLinks = document.querySelector(".nav-links");
 
+if (navToggle && navLinks) {
+  navToggle.addEventListener("click", () => {
+    const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+    navToggle.setAttribute("aria-expanded", String(!isOpen));
+    navToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+    navLinks.classList.toggle("is-open", !isOpen);
+  });
 
-const contactForm = document.getElementById("contactForm");
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Open navigation");
+      navLinks.classList.remove("is-open");
+    });
+  });
 
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("is-open")) {
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Open navigation");
+      navLinks.classList.remove("is-open");
+      navToggle.focus();
+    }
+  });
+}
 
-contactForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-
-    const name = document.getElementById("name").value;
-
-    const email = document.getElementById("email").value;
-
-    const subject = document.getElementById("subject").value;
-
-    const message = document.getElementById("message").value;
-
-
-    const emailAddress = "your@email.com";
-
-
-    const emailBody =
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\n\nMessage:\n" + message;
-
-
-    const mailtoLink =
-        "mailto:" + emailAddress +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(emailBody);
-
-
-    window.location.href = mailtoLink;
-
-});
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
